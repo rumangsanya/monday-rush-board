@@ -1,0 +1,304 @@
+{
+  "snapshot_date": "2026-12-11",
+  "supplier_otd": [
+    {
+      "supplier_id": "SUP-0001",
+      "supplier": "North Pole Confections",
+      "delivered": 304,
+      "on_time": 169,
+      "late": 135,
+      "in_transit": 13,
+      "late_days_total": 333,
+      "otd_pct": 55.6,
+      "avg_late_days": 2.47
+    },
+    {
+      "supplier_id": "SUP-0002",
+      "supplier": "Golden Oven Bakery",
+      "delivered": 292,
+      "on_time": 165,
+      "late": 127,
+      "in_transit": 21,
+      "late_days_total": 305,
+      "otd_pct": 56.5,
+      "avg_late_days": 2.4
+    },
+    {
+      "supplier_id": "SUP-0005",
+      "supplier": "Prairie Crunch Snacks",
+      "delivered": 267,
+      "on_time": 153,
+      "late": 114,
+      "in_transit": 18,
+      "late_days_total": 274,
+      "otd_pct": 57.3,
+      "avg_late_days": 2.4
+    },
+    {
+      "supplier_id": "SUP-0006",
+      "supplier": "Ribbon & Box Packaging",
+      "delivered": 269,
+      "on_time": 162,
+      "late": 107,
+      "in_transit": 15,
+      "late_days_total": 254,
+      "otd_pct": 60.2,
+      "avg_late_days": 2.37
+    },
+    {
+      "supplier_id": "SUP-0004",
+      "supplier": "Harvest Hollow Nut Co.",
+      "delivered": 259,
+      "on_time": 160,
+      "late": 99,
+      "in_transit": 23,
+      "late_days_total": 259,
+      "otd_pct": 61.8,
+      "avg_late_days": 2.62
+    },
+    {
+      "supplier_id": "SUP-0003",
+      "supplier": "Cocoa Ridge Chocolatiers",
+      "delivered": 276,
+      "on_time": 185,
+      "late": 91,
+      "in_transit": 20,
+      "late_days_total": 194,
+      "otd_pct": 67.0,
+      "avg_late_days": 2.13
+    }
+  ],
+  "expiry_risk": {
+    "as_of": "2026-12-11",
+    "total_units": 122783.0,
+    "expired_units": 5091.0,
+    "within_cutoff_units": 64569.0,
+    "healthy_units": 53123.0,
+    "at_risk_pct": 56.73
+  },
+  "fefo_next_lots": [
+    {
+      "product_id": "PART002",
+      "lot_id": "1c9129bd-4003-4e36-a232-46e49e7400e1",
+      "location_id": "LOC-WARE-001",
+      "quantity": 1560.0,
+      "expiration_date": "2027-01-02",
+      "days_until_expiry": 22
+    },
+    {
+      "product_id": "PART010",
+      "lot_id": "6742eed0-28ce-41d8-9e13-4f691b079fe2",
+      "location_id": "LOC-WARE-001",
+      "quantity": 1804.0,
+      "expiration_date": "2027-01-03",
+      "days_until_expiry": 23
+    },
+    {
+      "product_id": "PART004",
+      "lot_id": "7c6c1fec-05e8-4c04-864c-c1be8d6d942e",
+      "location_id": "LOC-WARE-001",
+      "quantity": 93.0,
+      "expiration_date": "2027-01-04",
+      "days_until_expiry": 24
+    },
+    {
+      "product_id": "PART012",
+      "lot_id": "8cd72e81-7c4b-453c-bb15-e2a4f21740c0",
+      "location_id": "LOC-WARE-001",
+      "quantity": 810.0,
+      "expiration_date": "2027-01-05",
+      "days_until_expiry": 25
+    },
+    {
+      "product_id": "PART011",
+      "lot_id": "d7fe2bac-d18e-4feb-a9cf-f26c2849e6ab",
+      "location_id": "LOC-WARE-001",
+      "quantity": 190.0,
+      "expiration_date": "2027-01-06",
+      "days_until_expiry": 26
+    },
+    {
+      "product_id": "PART005",
+      "lot_id": "efc9a110-86dc-4a39-a477-10e2a92ae18d",
+      "location_id": "LOC-WARE-001",
+      "quantity": 210.0,
+      "expiration_date": "2027-01-09",
+      "days_until_expiry": 29
+    },
+    {
+      "product_id": "PART006",
+      "lot_id": "ff7cdb7c-2da2-42eb-978b-c5a4f0ccee74",
+      "location_id": "LOC-WARE-001",
+      "quantity": 250.0,
+      "expiration_date": "2027-01-10",
+      "days_until_expiry": 30
+    },
+    {
+      "product_id": "PART003",
+      "lot_id": "111f92ef-a269-4ef6-8e60-475015b0d418",
+      "location_id": "LOC-WARE-001",
+      "quantity": 2960.0,
+      "expiration_date": "2027-01-11",
+      "days_until_expiry": 31
+    },
+    {
+      "product_id": "PART007",
+      "lot_id": "0ffff886-2f11-440c-838c-7936e1f4c0b0",
+      "location_id": "LOC-WARE-001",
+      "quantity": 1880.0,
+      "expiration_date": "2027-01-11",
+      "days_until_expiry": 31
+    },
+    {
+      "product_id": "PART008",
+      "lot_id": "992db0b1-e51d-49d3-8538-01541d1e12ad",
+      "location_id": "LOC-WARE-001",
+      "quantity": 60.0,
+      "expiration_date": "2027-01-11",
+      "days_until_expiry": 31
+    },
+    {
+      "product_id": "PART013",
+      "lot_id": "6d9a80a5-f2c8-484d-b9bd-c040b7e480ee",
+      "location_id": "LOC-WARE-001",
+      "quantity": 360.0,
+      "expiration_date": "2027-01-11",
+      "days_until_expiry": 31
+    },
+    {
+      "product_id": "PART015",
+      "lot_id": "263260df-84be-437a-b740-1f8270d31c72",
+      "location_id": "LOC-WARE-001",
+      "quantity": 1650.0,
+      "expiration_date": "2027-01-11",
+      "days_until_expiry": 31
+    },
+    {
+      "product_id": "PART009",
+      "lot_id": "51ca52a8-a489-4d56-87fe-01083852c8cb",
+      "location_id": "LOC-WARE-001",
+      "quantity": 300.0,
+      "expiration_date": "2027-01-24",
+      "days_until_expiry": 44
+    },
+    {
+      "product_id": "PART016",
+      "lot_id": "19c886cf-d4f4-49d1-9bdd-8bd3ce62d085",
+      "location_id": "LOC-WARE-001",
+      "quantity": 1280.0,
+      "expiration_date": "2027-01-25",
+      "days_until_expiry": 45
+    },
+    {
+      "product_id": "PART014",
+      "lot_id": "05889868-3f55-44bb-983c-ad194380f269",
+      "location_id": "LOC-WARE-001",
+      "quantity": 950.0,
+      "expiration_date": "2027-01-27",
+      "days_until_expiry": 47
+    },
+    {
+      "product_id": "PART001",
+      "lot_id": "179458b8-4e8d-4c9a-9d5d-e45fe68c8012",
+      "location_id": "LOC-WARE-001",
+      "quantity": 10.0,
+      "expiration_date": "2028-01-14",
+      "days_until_expiry": 399
+    }
+  ],
+  "open_orders": 520,
+  "late_promises": 394,
+  "open_order_value_usd": 52189.67,
+  "revenue_by_product_usd": {
+    "PROD007": 79641.15,
+    "PROD003": 53091.15,
+    "PROD008": 50370.84,
+    "PROD005": 43991.2,
+    "PROD004": 38781.38,
+    "PROD001": 38510.37,
+    "PROD002": 31491.0,
+    "PROD006": 26091.3
+  },
+  "humidity_alerts": [
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-14 09:00",
+      "ends": "2026-12-14 12:00",
+      "peak_rh_pct": 81.0,
+      "readings": 2,
+      "severity": "medium",
+      "issue_title": "Humidity 81% forecast at LOC-WARE-001 from 2026-12-14 09:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    },
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-15 09:00",
+      "ends": "2026-12-15 12:00",
+      "peak_rh_pct": 84.5,
+      "readings": 2,
+      "severity": "medium",
+      "issue_title": "Humidity 84% forecast at LOC-WARE-001 from 2026-12-15 09:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    },
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-16 06:00",
+      "ends": "2026-12-16 15:00",
+      "peak_rh_pct": 87.1,
+      "readings": 4,
+      "severity": "medium",
+      "issue_title": "Humidity 87% forecast at LOC-WARE-001 from 2026-12-16 06:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    },
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-17 00:00",
+      "ends": "2026-12-18 21:00",
+      "peak_rh_pct": 96.0,
+      "readings": 16,
+      "severity": "high",
+      "issue_title": "Humidity 96% forecast at LOC-WARE-001 from 2026-12-17 00:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    },
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-19 06:00",
+      "ends": "2026-12-19 15:00",
+      "peak_rh_pct": 88.8,
+      "readings": 4,
+      "severity": "medium",
+      "issue_title": "Humidity 89% forecast at LOC-WARE-001 from 2026-12-19 06:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    },
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-20 06:00",
+      "ends": "2026-12-20 15:00",
+      "peak_rh_pct": 87.1,
+      "readings": 4,
+      "severity": "medium",
+      "issue_title": "Humidity 87% forecast at LOC-WARE-001 from 2026-12-20 06:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    },
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-21 09:00",
+      "ends": "2026-12-21 12:00",
+      "peak_rh_pct": 84.5,
+      "readings": 2,
+      "severity": "medium",
+      "issue_title": "Humidity 84% forecast at LOC-WARE-001 from 2026-12-21 09:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    },
+    {
+      "location_id": "LOC-WARE-001",
+      "starts": "2026-12-22 09:00",
+      "ends": "2026-12-22 12:00",
+      "peak_rh_pct": 81.0,
+      "readings": 2,
+      "severity": "medium",
+      "issue_title": "Humidity 81% forecast at LOC-WARE-001 from 2026-12-22 09:00",
+      "action": "Inspect soft goods (cookies, gingerbread) and move exposed lots to dry storage before the window starts."
+    }
+  ]
+}

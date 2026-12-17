@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="IRIS" version="26">
+  <Document name="monday-rush-board.ZPM">
+    <Module>
+      <Name>monday-rush-board</Name>
+      <Version>1.0.0</Version>
+      <Description>Monday Rush Board: supplier OTD KPI, FEFO next-lot API, humidity alerts and warehouse dashboard for InterSystems Supply Chain Orchestrator (Holiday Rush contest).</Description>
+      <Packaging>module</Packaging>
+      <SourcesRoot>src</SourcesRoot>
+      <Resource Name="HolidayRush.PKG"/>
+      <FileCopy Name="src/python/holiday_rush.py" Target="/opt/holiday-rush/src/python/holiday_rush.py"/>
+      <FileCopy Name="data/humidity_harrisburg.csv" Target="/opt/holiday-rush/data/humidity_harrisburg.csv"/>
+    </Module>
+  </Document>
+</Export>

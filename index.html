@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Monday Rush Board — CrunchCo Warehouse</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8eef7;margin:2rem}
+h1{font-size:1.6rem} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{background:#131e33;border:1px solid #24365a;border-radius:12px;padding:1rem}
+.big{font-size:2rem;font-weight:700;color:#b6f09c} table{width:100%;border-collapse:collapse}
+td,th{padding:.3rem .4rem;text-align:left;border-bottom:1px solid #24365a}
+.bad{color:#ff9c9c}.warn{color:#ffd479}
+</style></head><body>
+<h1>🎄 Monday Rush Board — Sam's warehouse, one screen</h1>
+<p id="snap"></p><div class="grid" id="grid"></div>
+<script>
+fetch('summary.json').then(r=>r.json()).then(d=>{
+ document.getElementById('snap').textContent='Snapshot '+d.snapshot_date+' · Open orders '+d.open_orders+' · Late promises '+d.late_promises;
+ const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;
+ let h=card('Supplier on-time delivery','<table><tr><th>Supplier</th><th>OTD</th><th>Late</th></tr>'+
+   d.supplier_otd.map(s=>`<tr><td>${s.supplier}</td><td class="${s.otd_pct<60?'bad':'warn'}">${s.otd_pct}%</td><td>${s.late}/${s.delivered}</td></tr>`).join('')+'</table>');
+ h+=card('Expiry risk',`<div class="big">${d.expiry_risk.at_risk_pct}%</div><p>${d.expiry_risk.expired_units} units expired · ${d.expiry_risk.within_cutoff_units} inside the 21-day ship cutoff of ${d.expiry_risk.total_units} total.</p>`);
+ h+=card('Pack next (FEFO)','<table><tr><th>Part</th><th>Expires</th><th>Qty</th></tr>'+
+   d.fefo_next_lots.slice(0,8).map(l=>`<tr><td>${l.product_id}</td><td>${l.expiration_date}</td><td>${l.quantity}</td></tr>`).join('')+'</table>');
+ h+=card('Humidity alerts', d.humidity_alerts.map(a=>`<p class="${a.severity=='high'?'bad':'warn'}">⚠ ${a.issue_title}<br><small>${a.action}</small></p>`).join('')||'<p>None</p>');
+ h+=card('Open order value',`<div class="big">$${d.open_order_value_usd.toLocaleString()}</div><p>${d.late_promises} of ${d.open_orders} open orders are promised after the requested date.</p>`);
+ document.getElementById('grid').innerHTML=h;
+});
+</script></body></html>
