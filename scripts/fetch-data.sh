@@ -8,5 +8,4 @@ if [ ! -d data/crunchco ]; then
   cp /tmp/sc-setup/dataset/*.csv data/crunchco/
 fi
 echo "CrunchCo snapshot ready in data/crunchco/"
-python3 src/python/holiday_rush.py data/crunchco data/humidity_harrisburg.csv > dashboard/summary.json
-echo "Dashboard summary written to dashboard/summary.json"
+echo "Snapshot is for offline tests only; the UI reads live SCO data via GET /holiday-rush/dashboard."
