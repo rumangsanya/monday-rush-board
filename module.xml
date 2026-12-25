@@ -3,7 +3,7 @@
   <Document name="monday-rush-board.ZPM">
     <Module>
       <Name>monday-rush-board</Name>
-      <Version>1.0.0</Version>
+      <Version>1.0.1</Version>
       <Description>Monday Rush Board: supplier OTD KPI, FEFO next-lot API, humidity alerts and warehouse dashboard for InterSystems Supply Chain Orchestrator (Holiday Rush contest).</Description>
       <Packaging>module</Packaging>
       <SourcesRoot>src</SourcesRoot>
