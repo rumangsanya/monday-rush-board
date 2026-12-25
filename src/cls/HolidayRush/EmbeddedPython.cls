@@ -9,6 +9,14 @@ Class HolidayRush.EmbeddedPython Extends %RegisteredObject
 
 Parameter HUMIDITYCSV = "/opt/holiday-rush/data/humidity_harrisburg.csv";
 
+/// Board page markup. The page itself holds no data: it fetches
+/// GET /dashboard (live SC_Data) in the browser on load/refresh.
+ClassMethod BoardHTML() As %String [ Language = python ]
+{
+    with open("/opt/holiday-rush/dashboard/index.html", encoding="utf-8") as fh:
+        return fh.read()
+}
+
 /// Live-interface proof: row counts of the SC_Data tables the board reads.
 ClassMethod HealthJSON() As %String [ Language = python ]
 {
