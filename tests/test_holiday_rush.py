@@ -188,3 +188,35 @@ class TestScoSource(unittest.TestCase):
         # loudly, never answer from snapshot files.
         with self.assertRaises(ImportError):
             hr.ScoSource().rows("suppliers")
+
+
+class TestLiveUi(unittest.TestCase):
+    """Moderator feedback 25 Dec 2026: UI must not render static JSON."""
+
+    def _read(self, *parts):
+        with open(os.path.join(ROOT, *parts), encoding="utf-8") as fh:
+            return fh.read()
+
+    def test_ui_fetches_live_dashboard_endpoint(self):
+        html = self._read("dashboard", "index.html")
+        self.assertIn("/dashboard", html)
+        self.assertIn("fetch(", html)
+        self.assertIn("no-store", html)  # never a cached snapshot answer
+        self.assertIn("data_source", html)  # header proves the live source
+
+    def test_no_static_summary_json_anywhere_in_ui_path(self):
+        html = self._read("dashboard", "index.html")
+        self.assertNotIn("summary.json", html)
+        self.assertFalse(os.path.exists(
+            os.path.join(ROOT, "dashboard", "summary.json")))
+        self.assertNotIn("summary.json",
+                         self._read("scripts", "fetch-data.sh"))
+
+    def test_rest_serves_ui_same_origin_with_live_api(self):
+        rest = self._read("src", "cls", "HolidayRush", "REST.cls")
+        self.assertIn('Url="/ui"', rest)
+        self.assertIn('Url="/dashboard"', rest)
+        bridge = self._read("src", "cls", "HolidayRush",
+                            "EmbeddedPython.cls")
+        self.assertIn("BoardHTML", bridge)
+        self.assertIn("/opt/holiday-rush/dashboard/index.html", bridge)
