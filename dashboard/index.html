@@ -7,21 +7,98 @@ h1{font-size:1.6rem} .grid{display:grid;grid-template-columns:repeat(auto-fit,mi
 .card{background:#131e33;border:1px solid #24365a;border-radius:12px;padding:1rem}
 .big{font-size:2rem;font-weight:700;color:#b6f09c} table{width:100%;border-collapse:collapse}
 td,th{padding:.3rem .4rem;text-align:left;border-bottom:1px solid #24365a}
-.bad{color:#ff9c9c}.warn{color:#ffd479}
+.bad{color:#ff9c9c}.warn{color:#ffd479} button{background:#24365a;color:#e8eef7;border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer}
 </style></head><body>
 <h1>🎄 Monday Rush Board — Sam's warehouse, one screen</h1>
-<p id="snap"></p><div class="grid" id="grid"></div>
+<p id="snap">Loading live data from SCO…</p>
+<p><button id="refresh" type="button">↻ Reload live data</button></p>
+<div class="grid" id="grid"></div>
 <script>
-fetch('summary.json').then(r=>r.json()).then(d=>{
- document.getElementById('snap').textContent='Snapshot '+d.snapshot_date+' · Open orders '+d.open_orders+' · Late promises '+d.late_promises;
- const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;
- let h=card('Supplier on-time delivery','<table><tr><th>Supplier</th><th>OTD</th><th>Late</th></tr>'+
-   d.supplier_otd.map(s=>`<tr><td>${s.supplier}</td><td class="${s.otd_pct<60?'bad':'warn'}">${s.otd_pct}%</td><td>${s.late}/${s.delivered}</td></tr>`).join('')+'</table>');
- h+=card('Expiry risk',`<div class="big">${d.expiry_risk.at_risk_pct}%</div><p>${d.expiry_risk.expired_units} units expired · ${d.expiry_risk.within_cutoff_units} inside the 21-day ship cutoff of ${d.expiry_risk.total_units} total.</p>`);
- h+=card('Pack next (FEFO)','<table><tr><th>Part</th><th>Expires</th><th>Qty</th></tr>'+
-   d.fefo_next_lots.slice(0,8).map(l=>`<tr><td>${l.product_id}</td><td>${l.expiration_date}</td><td>${l.quantity}</td></tr>`).join('')+'</table>');
- h+=card('Humidity alerts', d.humidity_alerts.map(a=>`<p class="${a.severity=='high'?'bad':'warn'}">⚠ ${a.issue_title}<br><small>${a.action}</small></p>`).join('')||'<p>None</p>');
- h+=card('Open order value',`<div class="big">$${d.open_order_value_usd.toLocaleString()}</div><p>${d.late_promises} of ${d.open_orders} open orders are promised after the requested date.</p>`);
- document.getElementById('grid').innerHTML=h;
-});
+// Live UI: every number comes from the IRIS REST endpoint GET .../dashboard,
+// which reads SCO's SC_Data.* tables through Embedded Python at request
+// time. There is deliberately NO static JSON fallback: if the live endpoint
+// is unreachable the board says so instead of showing snapshot numbers.
+// Primary path is same-origin: HolidayRush.REST serves this page at
+// /holiday-rush/ui, so the sibling "dashboard" route is the live API.
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function endpointCandidates() {
+  const base = location.pathname.replace(/\/(index\.html|ui)?\/?$/, '');
+  const list = [
+    base + '/dashboard',
+    'dashboard',
+    '/holiday-rush/dashboard',
+    'http://localhost:52773/holiday-rush/dashboard'
+  ];
+  return [...new Set(list)];
+}
+
+async function fetchLive() {
+  const errors = [];
+  for (const url of endpointCandidates()) {
+    try {
+      const r = await fetch(url, {cache: 'no-store',
+        headers: {'Accept': 'application/json'}});
+      if (!r.ok) { errors.push(url + ' → HTTP ' + r.status); continue; }
+      const d = await r.json();
+      if (!d || !Array.isArray(d.supplier_otd) || !d.data_source) {
+        errors.push(url + ' → not a dashboard payload'); continue;
+      }
+      return {d, url};
+    } catch (e) { errors.push(url + ' → ' + e.message); }
+  }
+  throw new Error(errors.join('; '));
+}
+
+function render(d, url) {
+  document.getElementById('snap').textContent =
+    'Live · data_source=' + d.data_source + ' · fetched ' +
+    new Date().toLocaleTimeString() + ' from ' + url +
+    ' · Snapshot date ' + d.snapshot_date +
+    ' · Open orders ' + d.open_orders +
+    ' · Late promises ' + d.late_promises;
+  const card = (t, b) => `<div class="card"><h3>${t}</h3>${b}</div>`;
+  let h = card('Supplier on-time delivery',
+    '<table><tr><th>Supplier</th><th>OTD</th><th>Late</th></tr>' +
+    d.supplier_otd.map(s =>
+      `<tr><td>${esc(s.supplier)}</td><td class="${s.otd_pct < 60 ? 'bad' : 'warn'}">${esc(s.otd_pct)}%</td><td>${esc(s.late)}/${esc(s.delivered)}</td></tr>`
+    ).join('') + '</table>');
+  h += card('Expiry risk',
+    `<div class="big">${esc(d.expiry_risk.at_risk_pct)}%</div><p>${esc(d.expiry_risk.expired_units)} units expired · ${esc(d.expiry_risk.within_cutoff_units)} inside the 21-day ship cutoff of ${esc(d.expiry_risk.total_units)} total.</p>`);
+  h += card('Pack next (FEFO)',
+    '<table><tr><th>Part</th><th>Expires</th><th>Qty</th></tr>' +
+    d.fefo_next_lots.slice(0, 8).map(l =>
+      `<tr><td>${esc(l.product_id)}</td><td>${esc(l.expiration_date)}</td><td>${esc(l.quantity)}</td></tr>`
+    ).join('') + '</table>');
+  h += card('Humidity alerts',
+    (d.humidity_alerts || []).map(a =>
+      `<p class="${a.severity == 'high' ? 'bad' : 'warn'}">⚠ ${esc(a.issue_title)}<br><small>${esc(a.action)}</small></p>`
+    ).join('') || '<p>None</p>');
+  h += card('Open order value',
+    `<div class="big">$${Number(d.open_order_value_usd).toLocaleString()}</div><p>${esc(d.late_promises)} of ${esc(d.open_orders)} open orders are promised after the requested date.</p>`);
+  document.getElementById('grid').innerHTML = h;
+}
+
+async function load() {
+  document.getElementById('snap').textContent = 'Loading live data from SCO…';
+  try {
+    const {d, url} = await fetchLive();
+    render(d, url);
+  } catch (e) {
+    document.getElementById('snap').textContent =
+      'Live SCO endpoint unreachable — no static fallback is shown.';
+    document.getElementById('grid').innerHTML =
+      '<div class="card"><h3>Start the live board</h3>' +
+      '<p>Run SCO (<code>docker compose up -d</code>), load the classes in ' +
+      'the SC namespace, mount web app <code>/holiday-rush</code> with ' +
+      'dispatch class <code>HolidayRush.REST</code>, then open ' +
+      '<code>http://localhost:52773/holiday-rush/ui</code>. ' +
+      'The UI fetches <code>GET /holiday-rush/dashboard</code> ' +
+      '(live SC_Data via Embedded Python) on every load/refresh.</p>' +
+      '<p><small>Tried: ' + esc(e.message) + '</small></p></div>';
+  }
+}
+document.getElementById('refresh').addEventListener('click', load);
+load();
 </script></body></html>
