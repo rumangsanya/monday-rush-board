@@ -54,17 +54,21 @@ Table) — SCO has no humidity feed, so that input is authored by design.
   `csv-snapshot-offline`) for offline unit tests/benchmarks only.
 - `src/cls/HolidayRush/EmbeddedPython.cls` — Embedded Python bridge; load in
   the SC namespace so `SC_Data.*` resolves. Every method uses `ScoSource`.
-- `src/cls/HolidayRush/REST.cls` — IRIS REST dispatch: `GET /health`,
-  `GET /dashboard`, `GET /suppliers/otd`, `GET /lots/next/:productId`,
-  `GET /humidity/alerts`.
-- `dashboard/index.html` — static one-screen demo rendering `summary.json`.
-  This is an **offline demo** generated from the contest snapshot, clearly
-  not the live path; the live board is the REST API above.
+- `src/cls/HolidayRush/REST.cls` — IRIS REST dispatch: `GET /ui` (the board
+  page), `GET /health`, `GET /dashboard`, `GET /suppliers/otd`,
+  `GET /lots/next/:productId`, `GET /humidity/alerts`.
+- `dashboard/index.html` — the one-screen board UI. It holds **no data**:
+  on every load and on "Reload live data" it fetches `GET /dashboard`
+  (same-origin sibling route when served from `/holiday-rush/ui`), which
+  reads `SC_Data.*` live at request time, and displays the payload's
+  `data_source` plus fetch time. There is no static JSON file behind the
+  UI and no snapshot fallback — if the live endpoint is unreachable the
+  page says so and shows start instructions instead of stale numbers.
 - `data/humidity_harrisburg.csv` — authored humidity forecast dataset for
   the warehouse location (own dataset, see Bonus Table).
 - `docker-compose.yml` — SCO Community Edition `2026.1-1.7.3` with this
   repo mounted at `/opt/holiday-rush`.
-- `module.xml` — IPM package definition (version 1.0.1).
+- `module.xml` — IPM package definition (version 1.0.2).
 
 ## Install and run
 
@@ -95,18 +99,27 @@ curl localhost:52773/holiday-rush/lots/next/PART004
 curl localhost:52773/holiday-rush/humidity/alerts
 ```
 
+Then open **http://localhost:52773/holiday-rush/ui** in a browser: the
+board page is served by `HolidayRush.REST` itself and fetches
+`GET /holiday-rush/dashboard` live on load and on every "Reload live
+data" click (header shows `data_source=sco-live` and the fetch time, so
+changing SCO data and reloading changes the board).
+
 IPM alternative: `zpm "install monday-rush-board"` from a registry that
 carries this module, or load `module.xml` from the repo root.
 
-### Option B — offline logic check + static demo (no IRIS needed)
+### Option B — offline logic check only (no IRIS needed)
 
 ```bash
 git clone <this-repo> monday-rush-board && cd monday-rush-board
 ./scripts/fetch-data.sh          # official CrunchCo snapshot -> data/crunchco/ (tests only)
 python3 -m unittest discover -s tests -v
 python3 scripts/bench.py
-python3 -m http.server -d dashboard 8080   # static offline demo
 ```
+
+There is intentionally no static demo data file: opening
+`dashboard/index.html` without SCO running shows "Live SCO endpoint
+unreachable" plus start instructions, never snapshot numbers.
 
 `fetch-data.sh` and the snapshot exist only so the test suite can verify
 the computation offline; nothing on the live SCO path reads them, and
@@ -115,7 +128,7 @@ mistaken for live answers.
 
 ## Verification
 
-- **15 unit tests green**: the 8 original snapshot tests (supplier OTD
+- **18 unit tests green**: the 8 original snapshot tests (supplier OTD
   totals reconcile to 1,667 delivered + 110 in transit; FEFO cutoff, expiry
   buckets, humidity windows, dashboard shape), 6 `ScoSource` tests with a
   fake `iris.sql.exec` (queries touch all five `SC_Data` tables with the
@@ -123,7 +136,11 @@ mistaken for live answers.
   computed from SCO-shaped rows, `/health` counts, and no silent CSV
   fallback outside IRIS), and an equivalence test proving the SCO path fed
   the contest values in `SC_Data` column order produces dashboard numbers
-  identical to the snapshot path — only the `data_source` label differs.
+  identical to the snapshot path — only the `data_source` label differs —
+  plus 3 live-UI tests proving `dashboard/index.html` fetches the
+  `/dashboard` endpoint with `cache: 'no-store'`, references no static
+  JSON file, `dashboard/summary.json` does not exist, and the REST class
+  serves the page at `/ui` same-origin with the live API.
 - Benchmark: full dashboard computation ≈67 ms/run over the 30,938-row
   snapshot (20-run average, `scripts/bench.py`).
 - Honest limit: the ObjectScript classes, compose stack and queries against
